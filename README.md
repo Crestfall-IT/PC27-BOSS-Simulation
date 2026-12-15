@@ -10,6 +10,7 @@ python boss_sim.py --reps 30   # baseline (S0), 30 replications
 python verify.py               # Part 4: verification checks and validation vs Table 3
 python scenarios.py            # Part 5: scenarios S0 to S4 and the assessor search
 python sensitivity.py          # Part 5: sensitivity analysis
+python dashboard.py            # D4 dashboard (run after scenarios.py and sensitivity.py)
 ```
 
 On Windows, use `py` in place of `python`.
@@ -22,6 +23,7 @@ On Windows, use `py` in place of `python`.
 | `verify.py` | Verification checks (V1 to V6) and validation against the observed weekday |
 | `scenarios.py` | Scenarios S0 to S4, other S4 combinations tested, season costs, target checks |
 | `sensitivity.py` | Missing-documents rate, arrival volume and online adoption tests |
+| `dashboard.py` | Builds the D4 dashboard (PNG and PDF) from the results files |
 | `designs/` | Design files (D1 to D4) |
 | `results/` | CSV outputs, created when the scripts run |
 | `AI_USE_LOG.md` | Declaration of AI tool use |
