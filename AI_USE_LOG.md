@@ -4,8 +4,25 @@ Tool used: Claude (Anthropic), Claude Pro
 
 ## Step 1 – Baseline model (Part 3)
 - Date: Dec 15, 2026
-- What AI did: Wrote the initial SimPy model code (boss_sim.py),
-  the README and requirements.txt.
-- What I did: Set up Python and SimPy, ran the model on my computer,
-  checked the results against the brief's Table 3, tested a change
-  (6 → 7 assessors) and reviewed how the code works.
+- What AI did: Wrote the initial SimPy model code (boss_sim.py), the README and requirements.txt.
+- What I did: Set up Python and SimPy, ran the model on my computer, checked the results against Table 3 of the brief, tested a change (6 to 7 assessors) and reviewed how the code works.
+
+## Step 2 – Part 1 system analysis (report sections I to III)
+- Date: Dec 15, 2026
+- What AI did: Drafted the problem statement, system boundary, model components, system classification and the list of assumptions.
+- What I did: Reviewed the assumptions, set the writing style, and changed the formatting (Roman numerals, font, justified text).
+
+## Step 3 – D1 as-is process diagram
+- Date: Dec 15, 2026
+- What AI did: Drafted the diagram.
+- What I did: Fixed the diagram.
+
+## Step 4 – Verification and validation (Part 4)
+- Date: Dec 15, 2026
+- What AI did: Wrote verify.py and drafted report section V.
+- What I did: Ran verify.py on my computer and confirmed the results matched.
+
+## Steps 5 to 7 – Scenarios and sensitivity analysis (Part 5)
+- Date: Dec 15, 2026
+- What AI did: Wrote scenarios.py and sensitivity.py, updated boss_sim.py, proposed the S4 design (e-BOSS plus 7 assessors), and drafted report section VI.
+- What I did: Approved the S4 design, ran both scripts on my computer, confirmed the results matched, and reviewed section VI.

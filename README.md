@@ -6,10 +6,25 @@ Discrete-event simulation of the City of San Gabriel Business One-Stop Shop (BOS
 
 ```bash
 pip install -r requirements.txt
-python boss_sim.py --reps 30
+python boss_sim.py --reps 30   # baseline (S0), 30 replications
+python verify.py               # Part 4: verification checks and validation vs Table 3
+python scenarios.py            # Part 5: scenarios S0 to S4 and the assessor search
+python sensitivity.py          # Part 5: sensitivity analysis
 ```
 
-The script prints the mean and 95% confidence interval for every output. It also saves each replication to `results/baseline_replications.csv`.
+On Windows, use `py` in place of `python`.
+
+## Files
+
+| File | Purpose |
+| --- | --- |
+| `boss_sim.py` | The simulation model and output analysis |
+| `verify.py` | Verification checks (V1 to V6) and validation against the observed weekday |
+| `scenarios.py` | Scenarios S0 to S4, other S4 combinations tested, season costs, target checks |
+| `sensitivity.py` | Missing-documents rate, arrival volume and online adoption tests |
+| `designs/` | Design files (D1 to D4) |
+| `results/` | CSV outputs, created when the scripts run |
+| `AI_USE_LOG.md` | Declaration of AI tool use |
 
 ## What the model covers
 
@@ -40,6 +55,7 @@ The script prints the mean and 95% confidence interval for every output. It also
 The `Scenario` class in `boss_sim.py` already supports the later experiments:
 
 - Number of assessors (Option A)
+- Express lane: assessors set aside for online applicants
 - Online pre-assessment adoption (Option B)
 - Even appointment arrivals (Option C)
 - Missing-documents rate and arrival volume (for the sensitivity analysis)

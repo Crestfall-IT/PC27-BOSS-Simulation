@@ -26,7 +26,7 @@ class Scenario:
     even_rate: float = 41.0
     online_adoption: float = 0.0          # Option B: share who pre-assess online
     online_missing_rate: float = 0.05
-    express_lane: bool = False            # reserved for S4 (own design)
+    express_assessors: int = 0            # S4 idea: assessors moved to an express lane for online applicants
     season_cost: float = 0.0              # pesos, whole season
 
 # Service-time distributions (minutes). random.triangular(low, high, mode)
@@ -92,6 +92,8 @@ def run_day(sc: Scenario, seed: int, trace_people=False):
         "payment":    Station(env, "payment",    sc.tellers),
         "releasing":  Station(env, "releasing",  sc.releasers),
     }
+    if sc.express_assessors > 0:
+        st_["express"] = Station(env, "express", sc.express_assessors)
     log = {"arrived": 0, "done": 0, "loops": 0, "times": [], "last": 0.0, "trace": []}
 
     def applicant(i):
@@ -99,14 +101,15 @@ def run_day(sc: Scenario, seed: int, trace_people=False):
         online = rng.random() < sc.online_adoption
         missing = rng.random() < (sc.online_missing_rate if online else sc.missing_rate)
         assess = t_assess_online if online else t_assess
+        a_st = st_["express"] if (online and "express" in st_) else st_["assessment"]
         ev = [(t0, i, "arrive", "online" if online else "walk-in")]
 
         yield from st_["screening"].serve(t_screen(rng));           ev.append((env.now, i, "screened", ""))
-        yield from st_["assessment"].serve(assess(rng));            ev.append((env.now, i, "assessed #1", ""))
+        yield from a_st.serve(assess(rng));                         ev.append((env.now, i, "assessed #1", ""))
         if missing:
             log["loops"] += 1
             yield env.timeout(t_missing(rng));                      ev.append((env.now, i, "back with missing doc", ""))
-            yield from st_["assessment"].serve(assess(rng));        ev.append((env.now, i, "assessed #2 (pass)", ""))
+            yield from a_st.serve(assess(rng));                     ev.append((env.now, i, "assessed #2 (pass)", ""))
         yield from st_["payment"].serve(t_pay(rng));                ev.append((env.now, i, "paid", ""))
         yield from st_["releasing"].serve(t_release(rng));          ev.append((env.now, i, "permit released", ""))
 
@@ -141,6 +144,7 @@ def run_day(sc: Scenario, seed: int, trace_people=False):
         "pct_within_2h": 100 * sum(t <= 120 for t in log["times"]) / max(1, len(log["times"])),
         "max_time_in_boss": max(log["times"]) if log["times"] else 0.0,
         "last_release_min": log["last"],
+        "overtime_day": 1.0 if log["last"] > 540 else 0.0,
         "assess_queue_10am": st_["assessment"].queue_at(120),
     }
     for name, s in st_.items():
