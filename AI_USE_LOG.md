@@ -34,5 +34,10 @@ Tool used: Claude (Anthropic), Claude Pro
 
 ## Step 9 – D3 e-BOSS prototype (screens and user flow)
 - Date: Dec 15, 2026
-- What AI did: Assisted on D3 draw.io
-- What I did: Make the diagram, verify.
+- What AI did: Generated the D3 draw.io file with four screens and a user flow, then fixed the QR code, arrow labels and the assisted-path link after my review.
+- What I did: Reviewed both pages, sent screenshots for checking, and exported both pages as PNG.
+
+## Step 10 – D4 decision dashboard
+- Date: Dec 15, 2026
+- What AI did: Wrote dashboard.py, which builds the one-page dashboard from the simulation results, and fixed label overlaps after checking the image.
+- What I did: Ran dashboard.py on my computer, reviewed the dashboard, and checked the numbers against the scenario results.
