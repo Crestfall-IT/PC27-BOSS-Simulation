@@ -29,5 +29,10 @@ Tool used: Claude (Anthropic), Claude Pro
 
 ## Step 8 – D2 to-be process diagram and floor layout
 - Date: Dec 15, 2026
-- What AI did: Assisted in D2 draw.io file (to-be process and floor layout).
-- What I did: Reviewed both pages, sent screenshots for checking, made and fixed the diagrams. and exported both pages as PNG.
+- What AI did: Generated the D2 draw.io file (to-be process and floor layout), then fixed an overlapping sign and the peso symbol after my review.
+- What I did: Reviewed both pages, sent screenshots for checking, and exported both pages as PNG.
+
+## Step 9 – D3 e-BOSS prototype (screens and user flow)
+- Date: Dec 15, 2026
+- What AI did: Assisted on D3 draw.io
+- What I did: Make the diagram, verify.
