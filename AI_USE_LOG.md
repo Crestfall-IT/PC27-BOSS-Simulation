@@ -14,8 +14,8 @@ Tool used: Claude (Anthropic), Claude Pro
 
 ## Step 3 – D1 as-is process diagram
 - Date: Dec 15, 2026
-- What AI did: Drafted the diagram.
-- What I did: Fixed the diagram.
+- What AI did: Generated the draw.io diagram file and changed it to a vertical layout on my request.
+- What I did: Opened the diagram in draw.io, checked the layout and exported it.
 
 ## Step 4 – Verification and validation (Part 4)
 - Date: Dec 15, 2026
@@ -24,5 +24,10 @@ Tool used: Claude (Anthropic), Claude Pro
 
 ## Steps 5 to 7 – Scenarios and sensitivity analysis (Part 5)
 - Date: Dec 15, 2026
-- What AI did: Wrote scenarios.py and sensitivity.py, updated boss_sim.py, proposed the S4 design (e-BOSS plus 7 assessors), and drafted report section VI.
+- What AI did: Wrote scenarios.py and sensitivity.py, updated boss_sim.py, proposed the S4 design (e-BOSS plus 7 assessors), and drafted report sections IV and VI.
 - What I did: Approved the S4 design, ran both scripts on my computer, confirmed the results matched, and reviewed section VI.
+
+## Step 8 – D2 to-be process diagram and floor layout
+- Date: Dec 15, 2026
+- What AI did: Assisted in D2 draw.io file (to-be process and floor layout).
+- What I did: Reviewed both pages, sent screenshots for checking, made and fixed the diagrams. and exported both pages as PNG.
